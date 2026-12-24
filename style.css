@@ -831,6 +831,10 @@ input, textarea, select { font-family: inherit; }
   margin-bottom: 14px;
 }
 
+.car-pricing--on-request {
+  grid-template-columns: 1fr;
+}
+
 .price-tier {
   background: var(--bg);
   padding: 10px 6px;

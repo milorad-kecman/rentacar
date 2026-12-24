@@ -115,6 +115,8 @@ const translations = {
     price_1_2:     '1–2 days',
     price_3_6:     '3–6 days',
     price_7_30:    '7–30 days',
+    price_label:   'Price',
+    price_on_request: 'On request',
 
     // Lightbox
     lightbox_close: 'Close',
@@ -253,6 +255,8 @@ const translations = {
     price_1_2:     '1–2 dana',
     price_3_6:     '3–6 dana',
     price_7_30:    '7–30 dana',
+    price_label:   'Cijena',
+    price_on_request: 'Na upit',
 
     // Lightbox
     lightbox_close: 'Zatvori',
