@@ -597,6 +597,53 @@ input, textarea, select { font-family: inherit; }
   margin-bottom: 48px;
 }
 
+/* Fleet price sort */
+.fleet-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.fleet-sort-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.fleet-sort-options {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.fleet-sort-btn {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+
+.fleet-sort-btn:hover { color: var(--text); }
+
+.fleet-sort-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
 .section-head-left h2 {
   font-size: clamp(28px, 3vw, 44px);
   font-weight: 800;
@@ -1464,6 +1511,9 @@ input, textarea, select { font-family: inherit; }
 
   /* Section head */
   .section-head { flex-direction: column; align-items: flex-start; }
+  .fleet-sort { width: 100%; }
+  .fleet-sort-options { flex: 1; }
+  .fleet-sort-btn { flex: 1; }
 
   /* Contact form */
   .contact-form-wrap { padding: 28px 24px; }

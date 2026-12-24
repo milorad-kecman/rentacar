@@ -238,7 +238,7 @@ if (contactForm && contactSubmit) {
 }
 
 // =============================================
-// FLEET PAGINATION (index.html)
+// FLEET PAGINATION + PRICE SORT (index.html)
 // =============================================
 (function () {
   const grid    = document.getElementById('featuredGrid');
@@ -247,24 +247,24 @@ if (contactForm && contactSubmit) {
   const numsEl  = document.getElementById('fleetPageNums');
   if (!grid || !prevBtn || !nextBtn || !numsEl) return;
 
-  const cards      = Array.from(grid.querySelectorAll('.car-card'));
-  const PER_PAGE   = 6;
-  const totalPages = Math.ceil(cards.length / PER_PAGE);
-  let   current    = 1;
+  const originalOrder = Array.from(grid.querySelectorAll('.car-card'));
+  let   cards         = originalOrder.slice();
+  const PER_PAGE      = 6;
+  const totalPages    = Math.ceil(cards.length / PER_PAGE);
+  let   current       = 1;
 
-  // Hide pagination entirely when everything fits on one page
-  if (totalPages <= 1) {
-    document.getElementById('fleetPagination').style.display = 'none';
-    return;
+  // Prices read from the card itself ("120 KM"); cards without tiers ("Na upit") get null
+  function prices(card) {
+    return Array.from(card.querySelectorAll('.price-tier-price'))
+      .map(el => parseFloat(el.textContent.replace(/[^\d.,]/g, '').replace(',', '.')))
+      .filter(n => !isNaN(n));
   }
 
-  // Build numbered page buttons
-  for (let i = 1; i <= totalPages; i++) {
-    const btn = document.createElement('button');
-    btn.className  = 'fleet-page-num';
-    btn.textContent = i;
-    numsEl.appendChild(btn);
-  }
+  const priceData = new Map(originalOrder.map(card => {
+    const p = prices(card);
+    // Primary: 1–2 day price, tie-break: 7–30 day price
+    return [card, p.length ? { primary: p[0], secondary: p[p.length - 1] } : null];
+  }));
 
   function goTo(page, scroll) {
     current = page;
@@ -285,6 +285,51 @@ if (contactForm && contactSubmit) {
     if (scroll) {
       document.getElementById('vozila').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  function sortCards(direction) {
+    if (!direction) {
+      cards = originalOrder.slice();
+    } else {
+      const sign = direction === 'asc' ? 1 : -1;
+      cards = originalOrder.slice().sort((a, b) => {
+        const pa = priceData.get(a), pb = priceData.get(b);
+        // "On request" cars rank above every priced car: last in "asc", first in "desc"
+        if (!pa || !pb) return sign * ((pa ? 0 : 1) - (pb ? 0 : 1));
+        return sign * (pa.primary - pb.primary) || sign * (pa.secondary - pb.secondary);
+      });
+    }
+    cards.forEach(card => grid.appendChild(card));
+    goTo(1, false);
+  }
+
+  // Sort buttons — clicking the active one again restores the original order
+  const sortBtns = document.querySelectorAll('.fleet-sort-btn');
+  sortBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isActive  = btn.getAttribute('aria-pressed') === 'true';
+      const direction = isActive ? null : btn.dataset.sort;
+      sortBtns.forEach(b => {
+        const on = b === btn && !isActive;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      sortCards(direction);
+    });
+  });
+
+  // Hide pagination entirely when everything fits on one page
+  if (totalPages <= 1) {
+    document.getElementById('fleetPagination').style.display = 'none';
+    return;
+  }
+
+  // Build numbered page buttons
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement('button');
+    btn.className  = 'fleet-page-num';
+    btn.textContent = i;
+    numsEl.appendChild(btn);
   }
 
   prevBtn.addEventListener('click', () => { if (current > 1) goTo(current - 1, true); });

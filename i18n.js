@@ -29,6 +29,10 @@ const translations = {
     // Fleet section
     featured_eyebrow: 'Vehicles',
     featured_heading: 'Our vehicles',
+    sort_label:   'Price:',
+    sort_asc:     'Low to high',
+    sort_desc:    'High to low',
+    sort_aria:    'Sort by price',
     featured_all:     'All cars',
 
     // Why us
@@ -170,6 +174,10 @@ const translations = {
     // Fleet section
     featured_eyebrow: 'Vozila',
     featured_heading: 'Naša vozila',
+    sort_label:   'Cijena:',
+    sort_asc:     'Od najniže',
+    sort_desc:    'Od najviše',
+    sort_aria:    'Sortiranje po cijeni',
     featured_all:     'Sva vozila',
 
     // Why us
